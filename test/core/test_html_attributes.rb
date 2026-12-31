@@ -1,6 +1,14 @@
 require 'helper'
 
 class TestSlimHTMLAttributes < TestSlim
+  def test_ruby_attribute_with_whitespace_after_comma
+    assert_html '<p title="12"></p>', "p title=[1, \t\r\n  2].join"
+  end
+
+  def test_ruby_attribute_with_whitespace_after_backslash
+    assert_html '<p title="3"></p>', "p title=(1 + \\ \n  2)"
+  end
+
   def test_ternary_operation_in_attribute
     source = %q{
 p id="#{(false ? 'notshown' : 'shown')}" = output_number
