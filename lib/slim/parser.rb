@@ -474,8 +474,8 @@ module Slim
       end_re = /\A[\s#{Regexp.escape outer_delimiter.to_s}]/
 
       until @line.empty? || (count == 0 && @line =~ end_re)
-        if @line =~ /\A[,\\]\Z/
-          code << @line << "\n"
+        if @line =~ /\A[,\\][ \t]*\Z/
+          code << @line[0] << "\n"
           expect_next_line
         else
           if count > 0
